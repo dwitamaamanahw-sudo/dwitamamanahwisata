@@ -1,75 +1,74 @@
 # Dwitama Amanah Wisata — Website Portofolio (v5)
 
 ## Cara menjalankan
+
 1. Pastikan konfigurasi dan database Supabase mengikuti bagian **Galeri online** di bawah.
 2. Jalankan situs melalui VS Code Live Server atau hosting HTTPS; jangan membuka `index.html` sebagai `file://`.
 3. Login melalui **Kelola galeri** di footer, lalu pilih **Tambah Portofolio**.
 4. Isi judul, kategori, tanggal, deskripsi, pilih/seret foto, centang izin publikasi, lalu simpan.
 
 ## Yang baru di v5
+
 File baru: `v5.css` dan `v5.js`.
-- Globe 3D interaktif di hero: bola penerbangan bergerak berurutan dari Jakarta melalui 25 kota tujuan, lalu kembali ke Jakarta. Kota tujuan: Makkah, Madinah, Jeddah, Dubai, Kairo, Istanbul, Zurich, Roma, Paris, London, Nairobi, Cape Town, New York, Rio de Janeiro, Bangkok, Hanoi, Kuala Lumpur, Singapura, Manila, Beijing, Seoul, Tokyo, Bali, Sydney, dan Auckland. Seret globe untuk memutar atau pilih kota lalu **Rencanakan ke ...** untuk mengisi perencana. Ubah daftar `CITIES` di `v5.js` untuk mengatur rute.
+
+- Globe 3D interaktif di hero menampilkan rute dari Jakarta ke 25 kota tujuan. Seret globe untuk memutar, atau pilih kota lalu **Rencanakan ke ...** untuk mengisi perencana. Ubah daftar `CITIES` di `v5.js` untuk mengatur rute.
 - Perencana bertahap 3 langkah: Layanan, Detail, Kirim.
-- Bagian destinasi menampilkan enam kota populer; 19 kota tujuan lainnya tersedia di globe dan pilihan kota tambahan pada perencana.
-- Tombol tema terang/gelap di menu; pilihan tersimpan di browser.
+- Bagian destinasi menampilkan enam kota populer; kota lainnya tersedia di globe dan pilihan tambahan pada perencana.
+- Tombol tema terang/gelap; pilihan tema tersimpan di browser.
 
-## Yang baru di v4
-File baru: `v4.css` dan `v4.js`. `app.js` hanya ditambah pengurutan galeri dan jumlah hasil.
-- **Detail layanan**: klik kartu layanan atau tab untuk melihat rincian; tombol langsung mengisi perencana.
-- **Destinasi populer**: panel yang melebar saat disentuh kursor atau diketuk; "Rencanakan ke ..." mengisi layanan dan tujuan di perencana.
-- **Alur layanan**: 4 langkah dengan garis progres, berganti otomatis lalu berhenti saat diklik.
-- Galeri: urutkan (terbaru/terlama/A–Z) dan penghitung hasil. Lightbox: tombol "Tanya layanan serupa".
-- Perencana: chip tanggal cepat dan tombol **Salin pesan**.
-- Tampilan: teks emas berkilau, pita layanan berjalan, titik navigasi bagian, cahaya lembut mengikuti kursor, parallax hero.
-- Teks di bagian detail layanan, destinasi, dan alur layanan bersifat umum; sesuaikan di `v4.js` (objek `SVC`, `DEST`, `STEPS`).
-- Kembali ke v3: hapus `v4.css`, `v4.js` dan dua barisnya di `index.html`.
+## Fitur versi sebelumnya
 
-## Yang baru di v3 (interaksi)
-File baru: `effects.css` dan `effects.js` (logika galeri di `app.js` tidak diubah; hapus kedua file + 3 baris di `index.html` untuk kembali ke v2).
-- Partikel emas di hero yang menjauh/terhubung ke kursor, kata layanan yang berganti otomatis, klik ilustrasi untuk percikan emas.
-- Elemen muncul halus saat di-scroll, angka statistik menghitung naik.
-- Kartu layanan dan portofolio miring 3D dengan cahaya mengikuti kursor; foto galeri fade-in dengan efek shimmer.
-- Tombol magnetik dengan efek ripple; header mengecil dan bersembunyi saat scroll turun; tombol ke atas dengan cincin progres.
-- Perencana: chip tujuan populer sekali klik. Lightbox: klik foto untuk zoom, gerakkan kursor untuk menggeser.
-- Semua efek mati otomatis jika perangkat memakai pengaturan "kurangi gerakan".
+- v4 menambahkan detail layanan, destinasi populer, alur layanan, pengurutan galeri, dan detail interaksi perencana. Teks di `v4.js` (objek `SVC`, `DEST`, `STEPS`) dapat disesuaikan.
+- v3 menambahkan efek interaksi dan animasi melalui `effects.css` dan `effects.js`; efek menghormati pengaturan kurangi gerakan.
+- Fitur lain mencakup galeri dengan pencarian/filter/lightbox, perencana WhatsApp, tombol WhatsApp dan Instagram, serta logo DAW di header, footer, bagian Tentang Kami, dan favicon.
 
-## Yang baru di v2
-- Logo resmi (DAW) dipasang di header, footer, bagian Tentang Kami, dan favicon (folder `assets/`).
 **Tampilan & interaksi**
-- Pesawat mengorbit di hero, globe bumi dan cahaya emas mengikuti gerak kursor.
+
+- Pesawat mengorbit di hero dan cahaya emas mengikuti gerak kursor.
 - Menu aktif mengikuti bagian yang sedang dilihat, plus garis progres scroll.
 - Galeri: pencarian, filter dengan jumlah item, lightbox (panah kiri/kanan, geser di HP).
 - Kartu layanan punya tombol **Tanya layanan ini** yang mengisi perencana otomatis.
 - Perencana WhatsApp: pilih layanan, tujuan, tanggal, jumlah orang, lihat pratinjau pesan, lalu kirim ke nomor yang sesuai (Tiket, Hotel, atau Hotline).
 - Tombol WhatsApp dan Instagram melayang, notifikasi dengan **Urungkan** saat menghapus.
 
-**Penyimpanan lokal pada versi sebelum Supabase (informasi migrasi)**
-- Menutup tab atau browser **tidak** menghapus portofolio.
-- v1 memakai `localStorage` (batas ±5 MB), sehingga 1–2 foto sudah bisa membuatnya penuh. v2 memakai **IndexedDB** (kapasitas jauh lebih besar) dan foto otomatis diperkecil (maks 1600 px) sehingga puluhan foto muat.
-- Data v1 yang sudah ada dipindahkan otomatis saat halaman dibuka.
-- Data bisa hilang jika: riwayat/data situs browser dihapus, memakai mode privat/incognito, atau berpindah browser/perangkat.
-- Jika masih memakai versi lama, **Unduh cadangan** menyimpan portofolio ke file `.json`. Impor file itu setelah versi Supabase online siap.
+## Penyimpanan lokal versi sebelum Supabase
+
+- Versi lama menyimpan data di browser (`localStorage` atau IndexedDB). Data lokal hanya tersedia di browser/perangkat yang menyimpannya.
+- Jika memigrasikan galeri lama, gunakan fitur **Unduh cadangan** pada versi lama, lalu **Pulihkan cadangan** setelah versi Supabase siap. Simpan file cadangan dengan aman.
 
 ## Galeri online (Supabase)
-Galeri menggunakan Supabase Database untuk informasi portofolio, Supabase Storage untuk foto, dan Supabase Auth untuk login admin.
+
+Galeri menggunakan Supabase Database untuk informasi portofolio, Supabase Storage untuk foto, dan Supabase Auth untuk login admin. Tabel, Row Level Security (RLS), bucket, serta policy dibuat oleh `supabase-schema.sql`.
 
 ### Setup pertama kali
-1. Pastikan `supabase-config.js` berisi Project URL dan **publishable key** proyek Supabase. Kunci ini memang digunakan frontend; jangan pernah menaruh `service_role` key atau password database di file situs.
+
+1. Gunakan proyek Supabase yang dimiliki perusahaan. `supabase-config.js` berisi Project URL dan publishable key; jangan pernah menaruh `service_role` key atau password database di frontend.
 2. Buka **SQL Editor** di Supabase, salin seluruh isi `supabase-schema.sql`, lalu jalankan.
-3. Di **Authentication → Users**, buat akun admin dengan email dan password kuat. Pendaftaran publik tidak diperlukan.
-4. Salin UUID akun admin tersebut, lalu jalankan di SQL Editor:
+3. Di **Authentication → Users**, buat akun admin dengan email perusahaan dan password kuat. Pendaftaran publik tidak diperlukan.
+4. Salin UUID akun admin tersebut, lalu daftarkan di SQL Editor:
    ```sql
    insert into public.portfolio_admins (user_id)
    values ('UUID-AKUN-ADMIN');
    ```
-5. Matikan pendaftaran pengguna publik di pengaturan **Authentication**. Akses tulis tetap dibatasi oleh Row Level Security dan daftar `portfolio_admins`.
-6. Jalankan situs melalui HTTPS atau server lokal seperti VS Code Live Server. Jangan membuka `index.html` sebagai `file://`.
-7. Tekan **Kelola galeri** untuk masuk dengan akun admin. Pengunjung umum hanya dapat membaca portofolio yang dipublikasikan.
+5. Matikan pendaftaran pengguna publik di pengaturan **Authentication**. Akses tulis dibatasi oleh RLS dan daftar `portfolio_admins`.
+6. Jalankan situs melalui HTTPS atau VS Code Live Server. Pengunjung umum hanya dapat membaca portofolio yang dipublikasikan.
+
+**Pemeriksaan integrasi:** `app.js` memerlukan Supabase JS v2 dan `supabase-config.js` untuk dimuat sebelum `app.js`. Saat README ini diperbarui, `index.html` belum memuat kedua script tersebut; galeri online dan login admin belum dapat dipakai sampai script ditambahkan. Uji login dan pemuatan galeri setelah integrasi diperbaiki.
+
+Bucket foto bersifat publik agar pengunjung dapat melihat foto portofolio, tetapi unggah dan hapus hanya diizinkan untuk admin. RLS harus tetap aktif. Jangan unggah foto atau dokumen sensitif tanpa izin pelanggan.
 
 ### Memindahkan portofolio lama
-Sebelum mengganti versi situs lama, masuk ke mode kelola di browser yang menyimpan galeri, lalu pilih **Unduh cadangan**. Setelah Supabase siap dan versi baru dibuka lewat HTTPS, login sebagai admin dan pilih **Pulihkan cadangan**. Simpan file cadangan di tempat aman dan hapus setelah tidak dibutuhkan.
 
-Bucket foto bersifat publik agar foto portofolio dapat dilihat pengunjung, tetapi unggah dan hapus hanya diizinkan untuk admin. Unggah hanya foto yang sudah mendapat persetujuan pelanggan; jangan unggah paspor, tiket, nomor telepon, atau informasi sensitif lainnya.
+Sebelum mengganti versi situs lama, unduh cadangan dari browser yang menyimpan galeri. Setelah Supabase siap dan versi baru dibuka lewat HTTPS, login sebagai admin dan pulihkan cadangan. Simpan file cadangan dengan aman dan hapus setelah tidak dibutuhkan.
+
+## Serah-terima pengelola
+
+- Pastikan repository dimiliki akun perusahaan atau GitHub Organization. Untuk Organization, miliki setidaknya dua owner perusahaan dan berikan pengelola pengganti akses yang sesuai.
+- Tambahkan akun pengelola baru sendiri di GitHub dan Supabase; jangan berbagi password atau akun pribadi.
+- Transfer repository GitHub **tidak** memindahkan proyek Supabase. Pastikan proyek, email pemulihan, autentikasi dua faktor, hosting, domain/DNS, dan kredensial layanan dikelola perusahaan.
+- Uji login admin serta galeri publik dengan pengelola baru sebelum mencabut akses pengelola lama.
+- Setelah serah-terima diverifikasi, cabut akses GitHub dan Supabase milik orang yang sudah tidak mengelola proyek.
 
 ## Privasi
+
 Minta persetujuan pelanggan sebelum menampilkan foto, nama, bukti pemesanan, nomor tiket, paspor, nomor telepon, atau detail perjalanan. Jangan tampilkan dokumen identitas maupun data sensitif pelanggan. File cadangan berisi data pelanggan, jadi simpan dengan aman.
