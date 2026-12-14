@@ -1,197 +1,39 @@
 /* v5: globe 3D, perencana bertahap, tema terang/gelap */
-.hero-art::before {
-  content: "";
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  width: min(82%, 360px);
-  aspect-ratio: 1;
-  transform: translate(-50%, -50%);
-  border-radius: 50%;
-  background: radial-gradient(
-    circle,
-    rgba(94, 177, 190, 0.17),
-    rgba(94, 177, 190, 0.06) 42%,
-    transparent 72%
-  );
-  pointer-events: none;
+.hero-art::before{content:"";position:absolute;left:50%;top:50%;width:min(82%,360px);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(94,177,190,.17),rgba(94,177,190,.06) 42%,transparent 72%);pointer-events:none}
+.globe{position:relative;z-index:1;width:clamp(210px,28vw,286px);height:clamp(210px,28vw,286px);touch-action:pan-y;cursor:grab;transform:perspective(700px) rotateY(calc(var(--px,0)*5deg)) rotateX(calc(var(--py,0)*-4deg));transition:transform .18s ease-out}
+.art-caption{bottom:0}
+@media(max-width:650px){.globe{width:210px;height:210px}}
+.globe-tip{position:absolute;left:2%;bottom:6px;z-index:3;padding:9px 14px;gap:10px}
+.globe-tip[hidden]{display:none}
+@media(max-width:650px){
+  .hero-art{height:300px}
+  .globe{width:180px;height:180px}
+  .art-caption{left:50%;right:auto;bottom:0;transform:translateX(-50%);text-align:center;font-size:9px;letter-spacing:2px}
+  .art-caption b{font-size:16px}
+  .globe-tip{top:2px;right:auto;bottom:auto;left:50%;transform:translateX(-50%)}
 }
-.globe {
-  position: relative;
-  z-index: 1;
-  width: clamp(210px, 28vw, 286px);
-  height: clamp(210px, 28vw, 286px);
-  touch-action: pan-y;
-  cursor: grab;
-  transform: perspective(700px) rotateY(calc(var(--px, 0) * 5deg))
-    rotateX(calc(var(--py, 0) * -4deg));
-  transition: transform 0.18s ease-out;
-}
-.art-caption {
-  bottom: 0;
-}
-@media (max-width: 650px) {
-  .globe {
-    width: 210px;
-    height: 210px;
-  }
-}
-.globe-tip {
-  position: absolute;
-  left: 2%;
-  bottom: 6px;
-  z-index: 3;
-  padding: 9px 14px;
-  gap: 10px;
-}
-.globe-tip[hidden] {
-  display: none;
-}
-@media (max-width: 650px) {
-  .hero-art {
-    height: 300px;
-  }
-  .globe {
-    width: 180px;
-    height: 180px;
-  }
-  .art-caption {
-    left: 50%;
-    right: auto;
-    bottom: 0;
-    transform: translateX(-50%);
-    text-align: center;
-    font-size: 9px;
-    letter-spacing: 2px;
-  }
-  .art-caption b {
-    font-size: 16px;
-  }
-  .globe-tip {
-    top: 2px;
-    right: auto;
-    bottom: auto;
-    left: 50%;
-    transform: translateX(-50%);
-  }
-}
-@media (max-width: 350px) {
-  .hero-art {
-    height: 320px;
-  }
-  .globe {
-    width: 170px;
-    height: 170px;
-  }
-}
+@media(max-width:350px){.hero-art{height:320px}.globe{width:170px;height:170px}}
+@media(max-width:380px){.orbit-one{width:54vw;height:auto;aspect-ratio:260/170}.orbit-two{width:64vw;height:auto;aspect-ratio:310/210}}
 
-.wiz-steps {
-  list-style: none;
-  display: flex;
-  gap: 8px;
-  padding: 0;
-  margin: 24px 0 0;
-}
-.wiz-steps li {
-  flex: 1;
-}
-.wiz-steps button {
-  width: 100%;
-  text-align: left;
-  background: none;
-  border: 0;
-  border-top: 2px solid #3a352a;
-  color: #8f897d;
-  padding: 8px 0 0;
-  font-size: 12px;
-  cursor: pointer;
-  transition:
-    border-color 0.3s,
-    color 0.3s;
-}
-.wiz-steps b {
-  color: var(--gold);
-  margin-right: 6px;
-}
-.wiz-steps li.on button {
-  border-color: var(--gold);
-  color: var(--gold2);
-}
-.wiz-steps li.done button {
-  border-color: var(--gold);
-  color: #b9a16d;
-}
-.wiz-panel {
-  display: grid;
-  gap: 14px;
-  animation: wizIn 0.35s both;
-}
-.wiz-panel[hidden] {
-  display: none;
-}
-.wiz-nav {
-  display: flex;
-  gap: 10px;
-  justify-content: space-between;
-}
-.wiz-nav .button[hidden] {
-  display: none;
-}
-.wiz-nav .wiz-next {
-  margin-left: auto;
-}
-@keyframes wizIn {
-  from {
-    opacity: 0;
-    translate: 14px 0;
-  }
-  to {
-    opacity: 1;
-    translate: none;
-  }
-}
+.wiz-steps{list-style:none;display:flex;gap:8px;padding:0;margin:24px 0 0}
+.wiz-steps li{flex:1}
+.wiz-steps button{width:100%;text-align:left;background:none;border:0;border-top:2px solid #3a352a;color:#8f897d;padding:8px 0 0;font-size:12px;cursor:pointer;transition:border-color .3s,color .3s}
+.wiz-steps b{color:var(--gold);margin-right:6px}
+.wiz-steps li.on button{border-color:var(--gold);color:var(--gold2)}
+.wiz-steps li.done button{border-color:var(--gold);color:#b9a16d}
+.wiz-panel{display:grid;gap:14px;animation:wizIn .35s both}
+.wiz-panel[hidden]{display:none}
+.wiz-nav{display:flex;gap:10px;justify-content:space-between}
+.wiz-nav .button[hidden]{display:none}
+.wiz-nav .wiz-next{margin-left:auto}
+@keyframes wizIn{from{opacity:0;translate:14px 0}to{opacity:1;translate:none}}
 
-.theme-toggle {
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
-  border: 1px solid var(--line);
-  background: none;
-  color: var(--gold2);
-  font-size: 16px;
-  line-height: 1;
-  cursor: pointer;
-  display: grid;
-  place-items: center;
-  transition:
-    background 0.25s,
-    color 0.25s;
-}
-.theme-toggle:hover {
-  background: var(--gold);
-  color: #17120a;
-}
-.theme-toggle span {
-  display: block;
-  transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
-}
-.theme-toggle.spin span {
-  transform: rotate(360deg);
-}
-@media (max-width: 650px) {
-  .theme-toggle {
-    align-self: flex-start;
-    margin-top: 10px;
-  }
-}
+.theme-toggle{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:none;color:var(--gold2);font-size:16px;line-height:1;cursor:pointer;display:grid;place-items:center;transition:background .25s,color .25s}
+.theme-toggle:hover{background:var(--gold);color:#17120a}
+.theme-toggle span{display:block;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.theme-toggle.spin span{transform:rotate(360deg)}
+@media(max-width:650px){.theme-toggle{align-self:flex-start;margin-top:10px}}
 
 /* tema terang: membalik warna halaman; gambar & kanvas dikembalikan agar tetap asli */
-html[data-theme="light"] {
-  filter: invert(1) hue-rotate(180deg);
-  background: #000;
-}
-html[data-theme="light"] img,
-html[data-theme="light"] canvas,
-html[data-theme="light"] video {
-  filter: invert(1) hue-rotate(180deg);
-}
+html[data-theme=light]{filter:invert(1) hue-rotate(180deg);background:#000}
+html[data-theme=light] img,html[data-theme=light] canvas,html[data-theme=light] video{filter:invert(1) hue-rotate(180deg)}
