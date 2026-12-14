@@ -81,11 +81,26 @@ body:not(.is-admin) .admin-only {
 .brand {
   display: flex;
   align-items: center;
+  gap: 11px;
 }
 .brand-logo {
   height: 44px;
   width: auto;
   display: block;
+}
+.brand strong,
+.brand small {
+  display: block;
+  line-height: 1.2;
+  letter-spacing: 2px;
+}
+.brand strong {
+  font-size: 14px;
+}
+.brand small {
+  font-size: 10px;
+  color: var(--gold);
+  margin-top: 4px;
 }
 .site-header nav {
   display: flex;
@@ -734,6 +749,20 @@ body:not(.is-admin) .admin-only {
   height: auto;
   display: block;
 }
+.about-logo strong {
+  font-family: "Playfair Display", serif;
+  font-size: 34px;
+  letter-spacing: 6px;
+  color: var(--gold2);
+  margin-top: 18px;
+  line-height: 1.1;
+}
+.about-logo small {
+  font-size: 12px;
+  letter-spacing: 6px;
+  color: var(--gold);
+  margin-top: 6px;
+}
 .about-section h2 {
   margin: 13px 0;
 }
@@ -1376,6 +1405,9 @@ dialog[open] {
   }
   .about-logo img {
     width: 210px;
+  }
+  .about-logo strong {
+    font-size: 26px;
   }
   .about-section .text-button {
     display: inline-block;
