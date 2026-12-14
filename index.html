@@ -16,7 +16,7 @@
       href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="css/styles.css" />
   </head>
   <body>
     <div class="scroll-progress" id="progress" aria-hidden="true"></div>
@@ -30,7 +30,6 @@
           width="66"
           height="44"
         />
-        <span><strong>DWITAMA</strong><small>AMANAH WISATA</small></span>
       </a>
       <button
         class="menu-toggle"
@@ -217,10 +216,10 @@
       <section class="about-section" id="tentang">
         <div class="about-logo">
           <img
-            src="assets/logo-full.png"
-            alt="Logo Dwitama Amanah Wisata"
+            src="assets/logo-mark.png"
+            alt=""
             width="300"
-            height="322"
+            height="221"
             loading="lazy"
           />
         </div>
@@ -339,15 +338,18 @@
     </main>
 
     <footer>
-      <a class="brand footer-brand" href="#beranda"
+      <a
+        class="brand footer-brand"
+        href="#beranda"
+        aria-label="Dwitama Amanah Wisata"
         ><img
           class="brand-logo"
           src="assets/logo-mark.png"
           alt=""
           width="66"
           height="44"
-        /><span><strong>DWITAMA</strong><small>AMANAH WISATA</small></span></a
-      >
+        />
+      </a>
       <p>
         © <span id="year"></span> Dwitama Amanah Wisata. Amanah · Profesional ·
         Berkesan
@@ -545,6 +547,6 @@
     </dialog>
 
     <div class="toasts" id="toasts" aria-live="polite"></div>
-    <script src="app.js"></script>
+    <script src="js/app.js"></script>
   </body>
 </html>

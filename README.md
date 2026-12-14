@@ -1,49 +1,37 @@
-# Dwitama Amanah Wisata — Website Portofolio (v5)
+# Dwitama Amanah Wisata — Website Portofolio
+
+## Halaman aktif
+
+Halaman utama adalah `index.html`. Saat ini halaman memuat `css/styles.css` dan `js/app.js`.
+
+- Bagian hero, empat layanan, portofolio dengan pencarian/filter/lightbox, Tentang Kami, dan kontak.
+- Perencana perjalanan yang menyiapkan pesan WhatsApp, serta tautan WhatsApp dan Instagram.
+- Formulir kelola galeri, impor/ekspor cadangan, dan login admin tersedia di markup; penyimpanan Supabase belum aktif sampai prasyarat integrasi di bawah dipenuhi.
+
+File `css/effects.css`, `css/v4.css`, `css/v5.css`, `js/effects.js`, `js/v4.js`, dan `js/v5.js` belum dimuat oleh `index.html`. Karena itu globe v5, tema terang/gelap, dan efek tambahan yang dijelaskan oleh file tersebut bukan bagian dari tampilan aktif saat ini.
 
 ## Cara menjalankan
 
-1. Pastikan konfigurasi dan database Supabase mengikuti bagian **Galeri online** di bawah.
-2. Jalankan situs melalui VS Code Live Server atau hosting HTTPS; jangan membuka `index.html` sebagai `file://`.
-3. Login melalui **Kelola galeri** di footer, lalu pilih **Tambah Portofolio**.
-4. Isi judul, kategori, tanggal, deskripsi, pilih/seret foto, centang izin publikasi, lalu simpan.
-
-## Yang baru di v5
-
-File baru: `v5.css` dan `v5.js`.
-
-- Globe 3D interaktif di hero menampilkan rute dari Jakarta ke 25 kota tujuan. Seret globe untuk memutar, atau pilih kota lalu **Rencanakan ke ...** untuk mengisi perencana. Ubah daftar `CITIES` di `v5.js` untuk mengatur rute.
-- Perencana bertahap 3 langkah: Layanan, Detail, Kirim.
-- Bagian destinasi menampilkan enam kota populer; kota lainnya tersedia di globe dan pilihan tambahan pada perencana.
-- Tombol tema terang/gelap; pilihan tema tersimpan di browser.
-
-## Fitur versi sebelumnya
-
-- v4 menambahkan detail layanan, destinasi populer, alur layanan, pengurutan galeri, dan detail interaksi perencana. Teks di `v4.js` (objek `SVC`, `DEST`, `STEPS`) dapat disesuaikan.
-- v3 menambahkan efek interaksi dan animasi melalui `effects.css` dan `effects.js`; efek menghormati pengaturan kurangi gerakan.
-- Fitur lain mencakup galeri dengan pencarian/filter/lightbox, perencana WhatsApp, tombol WhatsApp dan Instagram, serta logo DAW di header, footer, bagian Tentang Kami, dan favicon.
-
-**Tampilan & interaksi**
-
-- Pesawat mengorbit di hero dan cahaya emas mengikuti gerak kursor.
-- Menu aktif mengikuti bagian yang sedang dilihat, plus garis progres scroll.
-- Galeri: pencarian, filter dengan jumlah item, lightbox (panah kiri/kanan, geser di HP).
-- Kartu layanan punya tombol **Tanya layanan ini** yang mengisi perencana otomatis.
-- Perencana WhatsApp: pilih layanan, tujuan, tanggal, jumlah orang, lihat pratinjau pesan, lalu kirim ke nomor yang sesuai (Tiket, Hotel, atau Hotline).
-- Tombol WhatsApp dan Instagram melayang, notifikasi dengan **Urungkan** saat menghapus.
-
-## Penyimpanan lokal versi sebelum Supabase
-
-- Versi lama menyimpan data di browser (`localStorage` atau IndexedDB). Data lokal hanya tersedia di browser/perangkat yang menyimpannya.
-- Jika memigrasikan galeri lama, gunakan fitur **Unduh cadangan** pada versi lama, lalu **Pulihkan cadangan** setelah versi Supabase siap. Simpan file cadangan dengan aman.
+Jalankan `index.html` melalui VS Code Live Server atau hosting HTTPS. Jangan membukanya sebagai `file://`. Untuk fitur galeri/admin online, siapkan Supabase dan integrasi script seperti dijelaskan di bagian berikut.
 
 ## Galeri online (Supabase)
 
-Galeri menggunakan Supabase Database untuk informasi portofolio, Supabase Storage untuk foto, dan Supabase Auth untuk login admin. Tabel, Row Level Security (RLS), bucket, serta policy dibuat oleh `supabase-schema.sql`.
+`js/app.js` dirancang menggunakan Supabase Database untuk data portofolio, Supabase Storage untuk foto, dan Supabase Auth untuk login admin. Skema tabel, Row Level Security (RLS), bucket, serta policy tersedia di `supabase/supabase-schema.sql`.
+
+**Status integrasi:** `index.html` saat ini belum memuat Supabase JS v2 atau `js/supabase-config.js`. Galeri online dan login admin belum dapat digunakan sampai keduanya ditambahkan sebelum `js/app.js`:
+
+```html
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/supabase-config.js"></script>
+<script src="js/app.js"></script>
+```
+
+Teks peringatan penyimpanan pada dialog kelola di `index.html` juga masih menyebut penyimpanan di browser; sesuaikan teks itu setelah integrasi Supabase diaktifkan.
 
 ### Setup pertama kali
 
-1. Gunakan proyek Supabase yang dimiliki perusahaan. `supabase-config.js` berisi Project URL dan publishable key; jangan pernah menaruh `service_role` key atau password database di frontend.
-2. Buka **SQL Editor** di Supabase, salin seluruh isi `supabase-schema.sql`, lalu jalankan.
+1. Gunakan proyek Supabase yang dimiliki perusahaan. `js/supabase-config.js` berisi Project URL dan publishable key; jangan pernah menaruh `service_role` key atau password database di frontend.
+2. Buka **SQL Editor** di Supabase, salin seluruh isi `supabase/supabase-schema.sql`, lalu jalankan.
 3. Di **Authentication → Users**, buat akun admin dengan email perusahaan dan password kuat. Pendaftaran publik tidak diperlukan.
 4. Salin UUID akun admin tersebut, lalu daftarkan di SQL Editor:
    ```sql
@@ -51,15 +39,13 @@ Galeri menggunakan Supabase Database untuk informasi portofolio, Supabase Storag
    values ('UUID-AKUN-ADMIN');
    ```
 5. Matikan pendaftaran pengguna publik di pengaturan **Authentication**. Akses tulis dibatasi oleh RLS dan daftar `portfolio_admins`.
-6. Jalankan situs melalui HTTPS atau VS Code Live Server. Pengunjung umum hanya dapat membaca portofolio yang dipublikasikan.
-
-**Pemeriksaan integrasi:** `app.js` memerlukan Supabase JS v2 dan `supabase-config.js` untuk dimuat sebelum `app.js`. Saat README ini diperbarui, `index.html` belum memuat kedua script tersebut; galeri online dan login admin belum dapat dipakai sampai script ditambahkan. Uji login dan pemuatan galeri setelah integrasi diperbaiki.
+6. Tambahkan script Supabase seperti contoh di atas, lalu jalankan situs melalui HTTPS atau VS Code Live Server. Pengunjung umum hanya dapat membaca portofolio yang dipublikasikan.
 
 Bucket foto bersifat publik agar pengunjung dapat melihat foto portofolio, tetapi unggah dan hapus hanya diizinkan untuk admin. RLS harus tetap aktif. Jangan unggah foto atau dokumen sensitif tanpa izin pelanggan.
 
 ### Memindahkan portofolio lama
 
-Sebelum mengganti versi situs lama, unduh cadangan dari browser yang menyimpan galeri. Setelah Supabase siap dan versi baru dibuka lewat HTTPS, login sebagai admin dan pulihkan cadangan. Simpan file cadangan dengan aman dan hapus setelah tidak dibutuhkan.
+Sebelum mengganti versi situs lama, unduh cadangan dari browser yang menyimpan galeri. Setelah Supabase siap dan integrasi diuji, login sebagai admin dan pulihkan cadangan. Simpan file cadangan dengan aman dan hapus setelah tidak dibutuhkan.
 
 ## Serah-terima pengelola
 
