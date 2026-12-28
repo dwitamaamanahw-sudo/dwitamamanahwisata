@@ -161,6 +161,7 @@ textarea{height:auto!important}
 /* tentang */
 .about{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(32px,7vw,100px);align-items:center;padding:clamp(64px,8vw,112px) var(--pad);background:radial-gradient(60% 120% at 15% 50%,#4a3714,transparent 70%),var(--deep);color:var(--on-deep)}
 .about img{width:min(100%,440px);justify-self:center}
+.about h2{text-align:center}
 .about p{margin-top:20px;font-size:18px;max-width:56ch;color:var(--on-deep-mute)}
 .about .motto{font:26px/1.3 var(--title);color:var(--gold2)}
 
@@ -279,7 +280,6 @@ dialog[open]{animation:pop .22s ease-out}
   .hero-text{padding:40px 0 0}
   .hero-text p{font-size:17px;margin:16px 0 24px}
   .hero-globe{padding:20px 0 48px}
-  .about h2{text-align:center}
   .about p:not(.motto){text-align:justify}
   .about .motto{text-align:center}
   #globe{width:min(100%,360px)}
