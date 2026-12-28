@@ -279,7 +279,8 @@ dialog[open]{animation:pop .22s ease-out}
   .hero-text{padding:40px 0 0}
   .hero-text p{font-size:17px;margin:16px 0 24px}
   .hero-globe{padding:20px 0 48px}
-  .about h2,.about p:not(.motto){text-align:justify}
+  .about h2{text-align:center}
+  .about p:not(.motto){text-align:justify}
   .about .motto{text-align:center}
   #globe{width:min(100%,360px)}
   .quick{padding:18px;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}
