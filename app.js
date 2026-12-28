@@ -524,7 +524,7 @@
     const lines = [`Halo Dwitama Ameera Wisata, saya ingin berkonsultasi tentang ${svc.name}.`];
     if (pl.dest.value.trim()) lines.push(`Tujuan: ${pl.dest.value.trim()}`);
     if (pl.date.value) lines.push(`Tanggal berangkat: ${fmtLongDate(pl.date.value)}`);
-    lines.push(`Jumlah orang: ${pax}`);
+    lines.push(`Jumlah: ${pax}`);
     if (pl.note.value.trim()) lines.push(`Catatan: ${pl.note.value.trim()}`);
     const text = lines.join("\n");
     const bubble = $("#plPreview");

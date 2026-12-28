@@ -49,6 +49,9 @@ body:not(.is-admin) .admin-only{display:none!important}
 .site-header{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:76px;padding:0 var(--pad);background:var(--deep);color:var(--on-deep)}
 .site-header.scrolled{box-shadow:0 6px 24px #0003}
 .brand{display:flex;align-items:center;gap:12px;flex:none}
+.site-header .brand{gap:10px}
+.site-header .brand img{width:44px;height:auto}
+.site-header .brand span{text-align:right}
 .brand b,.brand small{display:block;font-family:var(--title);font-weight:400;line-height:1.15;color:var(--gold2)}
 .brand b{font-size:21px}
 .brand small{font-size:14px;color:var(--on-deep)}

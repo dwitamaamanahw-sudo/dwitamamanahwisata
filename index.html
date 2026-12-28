@@ -77,7 +77,7 @@
         <label>Layanan<select id="qkService"><option value="tiket">Tiket Pesawat</option><option value="hotel">Reservasi Hotel</option><option value="umrah">Akomodasi Haji dan Umroh</option><option value="corporate">Corporate Trip</option></select></label>
         <label>Tujuan<input id="qkDest" maxlength="60" list="cityList" placeholder="Kota tujuan"></label>
         <label>Tanggal berangkat<input id="qkDate" type="date"></label>
-        <label>Jumlah orang<input id="qkPax" type="number" min="1" max="99" value="1" inputmode="numeric"></label>
+        <label>Jumlah<input id="qkPax" type="number" min="1" max="99" value="1" inputmode="numeric"></label>
         <button class="button button-gold" type="submit">Susun rencana</button>
       </form>
       <datalist id="cityList"></datalist>
@@ -200,7 +200,7 @@
         <form class="planner" id="plannerForm" autocomplete="off">
           <div class="two">
             <label>Layanan<select id="plService"><option value="tiket">Tiket Pesawat</option><option value="hotel">Reservasi Hotel</option><option value="umrah">Akomodasi Haji dan Umroh</option><option value="corporate">Corporate Trip</option></select></label>
-            <div class="field"><label for="plPax">Jumlah orang</label>
+            <div class="field"><label for="plPax">Jumlah</label>
               <div class="stepper"><button type="button" id="plMinus" aria-label="Kurangi jumlah">−</button><input id="plPax" type="number" min="1" max="99" value="1" inputmode="numeric"><button type="button" id="plPlus" aria-label="Tambah jumlah">+</button></div>
             </div>
           </div>
