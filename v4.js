@@ -133,7 +133,7 @@
 
   /* 6. Alur layanan */
   const STEPS = [
-    ["Konsultasi", "Ceritakan rencana Anda: layanan, tujuan, tanggal, dan jumlah orang. Perencana di bagian kontak menyusun pesannya agar rapi di WhatsApp."],
+    ["Konsultasi", "Ceritakan rencana Anda: layanan, tujuan, tanggal, dan jumlah. Perencana di bagian kontak menyusun pesannya agar rapi di WhatsApp."],
     ["Pilihan", "Tim kami membantu menyiapkan pilihan yang sesuai dengan kebutuhan dan rencana Anda."],
     ["Konfirmasi", "Anda meninjau pilihan yang tersedia, lalu mengonfirmasi pemesanan yang dipilih."],
     ["Berangkat", "Setelah semuanya siap, tinggal berangkat. Hubungi kami lewat WhatsApp bila ada yang ingin ditanyakan."]
